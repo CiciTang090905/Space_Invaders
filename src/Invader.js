@@ -4,7 +4,7 @@ import Tank from "./Tank.js";
 
 class Invader extends MovingObject {
     constructor(x = 0, y = 0, imgSRC, ctx, width = 50, height = 50, canvasWidth = 480) {
-        super(x, y, imgSRC, ctx, width, height, 0, (Math.random() + 0.5));
+        super(x, y, imgSRC, ctx, width, height, 0, (Math.random() + 1));
         this.x = Math.random() * (canvasWidth - this.width);
         this.baseX = this.x;
         this.jiggleAmplitude = 3;
