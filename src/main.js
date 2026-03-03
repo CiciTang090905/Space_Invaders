@@ -5,9 +5,11 @@ import Invader from "./Invader.js";
 const canvas = document.getElementById("myCanvas");
 const ctx = canvas.getContext("2d");
 let gameOver = false;
+let gameStarted = false;
 
 let tank = new Tank(canvas.width / 2 - 25, canvas.height - 60, "./assets/tank.png", ctx, 50, 50);
 document.addEventListener("keydown", spaceHandler);
+document.addEventListener("keydown", startGameHandler);
 
 const invaders = [];
 const missiles = [];
@@ -16,22 +18,31 @@ let numMissiles = 10;
 
 function addInvader(randomTime) {
   setTimeout(() => {
-    if (!gameOver) {
+    if (!gameOver && gameStarted) {
       invaders.push(new Invader(0, 0, "./assets/invader.png", ctx, 50, 50, canvas.width));
     }
-    addInvader(Math.random() * 3000);
+    if (gameStarted) {
+      addInvader(Math.random() * 3000);
+    }
   }, randomTime);
 }
-addInvader();
-
 
 setInterval(() => {
-  numMissiles++;
+  if (gameStarted && !gameOver) {
+    numMissiles++;
+  }
 }, 3000);
+
+function startGameHandler(e) {
+  if (!gameStarted && (e.key === " " || e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    gameStarted = true;
+    addInvader(0);
+  }
+}
 
 
 function spaceHandler(e) {
-  if (numMissiles === 0) {
+  if (numMissiles === 0 || !gameStarted) {
     return;
   }
   if (e.key === " " && !gameOver) {
@@ -40,6 +51,7 @@ function spaceHandler(e) {
   }
   if (e.key === " " && gameOver) {
     gameOver = false;
+    gameStarted = false;
     count = 0;
     numMissiles = 10;
     invaders.length = 0;
@@ -54,13 +66,15 @@ function draw() {
   ctx.font = "16px Arial";
   ctx.fillStyle = "#0095DD";
   ctx.fillText("Invaders shot down: " + count, 8, 20);
-  if (gameOver) {
+
+  if (!gameStarted) {
+    ctx.fillText("Missiles remaining: " + numMissiles, 8, 40);
+    tank.draw();
+  } else if (gameOver) {
     ctx.fillText("Game Over! Press Space to restart", 8, 40);
   } else {
     ctx.fillText("Missiles remaining: " + numMissiles, 8, 40);
-  }
 
-  if (!gameOver) {
     invaders.forEach(invader => {
       if (invader.reachEnd) {
         gameOver = true;
