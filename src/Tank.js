@@ -4,7 +4,7 @@ import Missile from "./missile.js";
 class Tank extends MovingObject {
     constructor(x, y, imgSRC, ctx, width = 50, height = 50) {
         super(x, y, imgSRC, ctx, width, height, 0, 0);
-        this.displacement = 10;
+        this.displacement = 5;
         document.addEventListener("keydown", this.keyDownHandler.bind(this));
         document.addEventListener("keyup", this.keyUpHandler.bind(this));
     }
