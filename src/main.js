@@ -1,15 +1,16 @@
 import "./style.css";
+import Tank from "./Tank.js";
 
 const canvas = document.getElementById("myCanvas");
 const ctx = canvas.getContext("2d");
 
-const img = new Image(50, 50);
-img.src = "./assets/tank.png";
+const tank = new Tank(canvas.width / 2 - 25, canvas.height - 60, "./assets/tank.png", ctx);
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(img, canvas.width / 2 - 25, canvas.height - 60, 50, 50);
-  window.requestAnimationFrame(draw);
+  tank.draw();
+  tank.move(canvas.width);
+  requestAnimationFrame(draw);
 }
 
 draw();
