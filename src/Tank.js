@@ -1,5 +1,4 @@
-import "./style.css";
-import MovingObject from "./GameObject.js";
+import MovingObject from "./MovingObject.js";
 
 class Tank extends MovingObject {
     constructor(x, y, imgSRC, ctx) {
