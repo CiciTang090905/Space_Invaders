@@ -1,8 +1,8 @@
 import MovingObject from "./MovingObject.js";
 
 class Tank extends MovingObject {
-    constructor(x, y, imgSRC, ctx) {
-        super(x, y, imgSRC, ctx, 0, 0);
+    constructor(x, y, imgSRC, ctx, width = 50, height = 50) {
+        super(x, y, imgSRC, ctx, width, height);
         this.displacement = 10;
         document.addEventListener("keydown", this.keyDownHandler.bind(this));
         document.addEventListener("keyup", this.keyUpHandler.bind(this));

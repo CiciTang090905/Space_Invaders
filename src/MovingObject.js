@@ -1,8 +1,8 @@
 import GameObject from "./GameObject.js";
 
 class MovingObject extends GameObject {
-    constructor(x, y, imgSRC, ctx, dx, dy) {
-        super(x, y, imgSRC, ctx);
+    constructor(x, y, imgSRC, ctx, width, height, dx, dy) {
+        super(x, y, imgSRC, ctx, width, height);
         this.dx = dx;
         this.dy = dy;
     }
