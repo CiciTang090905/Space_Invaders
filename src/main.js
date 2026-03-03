@@ -7,6 +7,24 @@ const ctx = canvas.getContext("2d");
 let gameOver = false;
 let gameStarted = false;
 
+const soundtrack = new Audio("./assets/music.mpeg");
+soundtrack.loop = true;
+
+function startSoundtrack() {
+  soundtrack.currentTime = 0;
+  soundtrack.play().catch(err => console.log("Soundtrack play error:", err));
+}
+
+function stopSoundtrack() {
+  soundtrack.pause();
+  soundtrack.currentTime = 0;
+}
+
+function playSound(soundFile) {
+  const audio = new Audio(`./assets/${soundFile}`);
+  audio.play().catch(err => console.log("Sound play error:", err));
+}
+
 let tank = new Tank(canvas.width / 2 - 25, canvas.height - 60, "./assets/tank.png", ctx, 50, 50);
 document.addEventListener("keydown", spaceHandler);
 document.addEventListener("keydown", startGameHandler);
@@ -36,6 +54,7 @@ setInterval(() => {
 function startGameHandler(e) {
   if (!gameStarted && (e.key === " " || e.key === "ArrowLeft" || e.key === "ArrowRight")) {
     gameStarted = true;
+    startSoundtrack();
     addInvader(0);
   }
 }
@@ -48,6 +67,7 @@ function spaceHandler(e) {
   if (e.key === " " && !gameOver) {
     missiles.push(tank.getMissile());
     numMissiles--;
+    playSound("shoot.wav");
   }
   if (e.key === " " && gameOver) {
     gameOver = false;
@@ -71,6 +91,7 @@ function draw() {
     ctx.fillText("Missiles remaining: " + numMissiles, 8, 40);
     tank.draw();
   } else if (gameOver) {
+    stopSoundtrack();
     ctx.fillText("Game Over! Press Space to restart", 8, 40);
   } else {
     ctx.fillText("Missiles remaining: " + numMissiles, 8, 40);
@@ -79,9 +100,13 @@ function draw() {
       if (invader.reachEnd) {
         gameOver = true;
       }
-      invader.collideWith(tank);
+      if (invader.collideWith(tank)) {
+        playSound("explosion.wav");
+      }
       missiles.forEach(missile => {
-        invader.collideWith(missile);
+        if (invader.collideWith(missile)) {
+          playSound("explosion.wav");
+        }
       });
     });
     count += invaders.filter(inv => !inv.exist).length;
